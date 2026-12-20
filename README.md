@@ -1,8 +1,11 @@
-# Otel Otomasyon (JavaFX)
+# Hotel Management System
 
-v2 of my hotel management desktop app, built with Java 17, JavaFX 21, and SQLite.
+Desktop hotel management and reservation system across two versions:
 
-This sits between the initial Python prototype ([Otel-projesi](https://github.com/ismailbekirozdemir/Otel-projesi)) and the Rust web backend ([Yazilim-insasi](https://github.com/ismailbekirozdemir/Yazilim-insasi)).
+- `main` (this branch): v2 desktop app built with Java 17, JavaFX 21, and SQLite
+- [`v1-python`](https://github.com/ismailbekirozdemir/Hotel-Management-System/tree/v1-python): v1 desktop prototype built with Python, PyQt6, and SQLite
+
+A v3 web version (Rust/Axum backend + HTML/CSS/JS frontend) lives in [Yazilim-insasi](https://github.com/ismailbekirozdemir/Yazilim-insasi).
 
 ## Features
 
@@ -14,7 +17,7 @@ This sits between the initial Python prototype ([Otel-projesi](https://github.co
 
 ## Download (Windows Portable)
 
-Pre-built standalone Windows archive with an embedded runtime (no separate JRE needed) is available on the [v1.0.0 release page](https://github.com/ismailbekirozdemir/Otej-java/releases/tag/v1.0.0).
+Pre-built standalone Windows archive with an embedded runtime (no separate JRE needed) is available on the [v1.0.0 release page](https://github.com/ismailbekirozdemir/Hotel-Management-System/releases/tag/v1.0.0).
 
 ## Layout
 
