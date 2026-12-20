@@ -1,85 +1,53 @@
-# Otel Otomasyon — Desktop Hotel Management System (JavaFX)
+# Otel Otomasyon (JavaFX)
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-21-007396?style=for-the-badge)
-![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-Wrapper-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+v2 of my hotel management desktop app, built with Java 17, JavaFX 21, and SQLite.
 
-> **Cross-platform desktop Hotel Management & Reservation System** built with **Java 17**, **JavaFX 21**, and **SQLite** — featuring custom FXML layouts, CSS theming, shaded JAR packaging, and a standalone Windows `jpackage` build script that bundles an embedded runtime (no JRE installation required for end users).
+This sits between the initial Python prototype ([Otel-projesi](https://github.com/ismailbekirozdemir/Otel-projesi)) and the Rust web backend ([Yazilim-insasi](https://github.com/ismailbekirozdemir/Yazilim-insasi)).
 
----
+## Features
 
-## Project Evolution
+- Room inventory and availability tracking (`Odalar`)
+- Guest records (`Musteri`)
+- Reservations and stay duration calculation (`Rezervasyon`)
+- Invoice creation stored in SQLite (`Fatura`)
+- Automatic per-user SQLite file at `%USERPROFILE%\OtelOtomasyon\Otel.db` (override with `OTEL_DB_PATH`)
 
-This repository is the second generation of my Hotel Automation system, migrating the original Python/PyQt6 prototype to a statically typed JVM desktop application:
+## Download (Windows Portable)
 
-- **v1 (Python / PyQt6 / SQLite):** [Otel-projesi](https://github.com/ismailbekirozdemir/Otel-projesi)
-- **v2 (Java 17 / JavaFX 21 / SQLite):** **Otej-java** *(this repository)*
-- **v3 (Rust / Axum / SQLx / MySQL):** [Yazilim-insasi](https://github.com/ismailbekirozdemir/Yazilim-insasi)
+Pre-built standalone Windows archive with an embedded runtime (no separate JRE needed) is available on the [v1.0.0 release page](https://github.com/ismailbekirozdemir/Otej-java/releases/tag/v1.0.0).
 
----
-
-## Key Features
-
-- **Room Management (`Odalar`):** Create, track, and update room inventory, capacities, and availability states.
-- **Guest Registry (`Musteri`):** Manage guest records and contact details.
-- **Reservation Lifecycle (`Rezervasyon`):** Book rooms, calculate stay durations (`ChronoUnit`), and track check-in/check-out records.
-- **Billing & Invoices (`Fatura`):** Generate and store reservation invoices directly in SQLite.
-- **Per-User Automatic SQLite Persistence (`Sql.java`):** Automatically initializes and stores the database at `%USERPROFILE%\OtelOtomasyon\Otel.db` (configurable via the `OTEL_DB_PATH` environment variable).
-- **Standalone Windows Packaging (`paketle.ps1`):** Builds a shaded executable JAR (`maven-shade-plugin`) and wraps it via `jpackage` into a self-contained Windows app image (`OtelOtomasyon.exe`) with a custom `.ico` icon.
-
----
-
-## Project Structure
+## Layout
 
 ```text
-├── src/main/
-│   ├── java/com/example/otelotomasyon/
-│   │   ├── Launcher.java          # Shaded-JAR safe entry point
-│   │   ├── HelloApplication.java  # JavaFX Application bootstrapper
-│   │   ├── MainController.java    # FXML UI controller & event handling
-│   │   ├── Sql.java               # SQLite connection, schema init & data queries
-│   │   ├── Odalar.java            # Room domain model
-│   │   ├── Musteri.java           # Guest domain model
-│   │   ├── Rezervasyon.java       # Reservation domain model
-│   │   └── Fatura.java            # Invoice domain model
-│   └── resources/
-│       ├── com/example/otelotomasyon/
-│       │   ├── main-view.fxml     # JavaFX UI layout
-│       │   └── app-theme.css      # Custom desktop theme stylesheet
-│       └── hotel-icon.ico / .png  # Application icons
-├── pom.xml                        # Maven configuration (JavaFX 21, sqlite-jdbc, shade)
-└── paketle.ps1                    # PowerShell script to build standalone Windows app image
+src/main/
+  java/com/example/otelotomasyon/
+    Launcher.java          # Shaded-JAR entry point
+    HelloApplication.java  # JavaFX bootstrapper
+    MainController.java    # UI controller
+    Sql.java               # SQLite setup and queries
+    Odalar.java, Musteri.java, Rezervasyon.java, Fatura.java
+  resources/
+    com/example/otelotomasyon/main-view.fxml, app-theme.css
+    hotel-icon.ico, hotel-icon.png
+pom.xml
+paketle.ps1                # Builds shaded JAR and jpackage app image
 ```
 
----
+## Build & Run
 
-## Getting Started
-
-### Prerequisites
-- **JDK 17+** (required for `jpackage` if building the standalone Windows distribution)
-
-### Run from Source (Maven Wrapper)
+Requires JDK 17+.
 
 ```powershell
-# Run JavaFX application
+# Run from source
 .\mvnw.cmd clean javafx:run
 
-# Build shaded JAR (target/Otel-Otomasyon-1.0-SNAPSHOT-app.jar)
+# Build shaded JAR
 .\mvnw.cmd clean package
-```
 
-### Build Standalone Windows Package (`jpackage`)
-
-```powershell
+# Build standalone Windows app image via jpackage
 .\paketle.ps1
 ```
 
-This produces `dist\OtelOtomasyon\OtelOtomasyon.exe` with an embedded Java runtime.
-
----
-
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+MIT. See [LICENSE](LICENSE).
