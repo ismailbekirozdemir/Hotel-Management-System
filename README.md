@@ -1,8 +1,8 @@
-# Otel Projesi
+# Hotel Management System — v1 (Python / PyQt6)
 
-v1 desktop hotel management prototype built with Python, PyQt6, and SQLite.
+This branch (`v1-python`) holds the original v1 desktop hotel management prototype built with Python, PyQt6, and SQLite.
 
-Later versions moved to Java/JavaFX ([Otej-java](https://github.com/ismailbekirozdemir/Otej-java)) and Rust/Axum ([Yazilim-insasi](https://github.com/ismailbekirozdemir/Yazilim-insasi)).
+Later versions moved to Java/JavaFX ([main branch](https://github.com/ismailbekirozdemir/Hotel-Management-System/tree/main)) and Rust/Axum ([Yazilim-insasi](https://github.com/ismailbekirozdemir/Yazilim-insasi)).
 
 ## What It Does
 
